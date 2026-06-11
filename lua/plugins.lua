@@ -25,4 +25,16 @@ require("lazy").setup({
         version = "1.*", -- pulls the prebuilt fuzzy-matcher binary
         opts = {},
     },
+    {
+        "zbirenbaum/copilot.lua",
+        cmd = "Copilot",
+        event = "InsertEnter",
+        opts = {
+            suggestion = {
+                auto_trigger = true,
+                keymap = { accept = "<Tab>" },
+            },
+            panel = { enabled = false },
+        },
+    },
 })
