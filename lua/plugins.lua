@@ -17,4 +17,12 @@ require("lazy").setup({
         branch = "0.1.x",
         dependencies = { "nvim-lua/plenary.nvim" },
     },
+    {
+        "neovim/nvim-lspconfig",
+    },
+    {
+        "saghen/blink.cmp",
+        version = "1.*", -- pulls the prebuilt fuzzy-matcher binary
+        opts = {},
+    },
 })
