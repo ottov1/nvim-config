@@ -33,6 +33,7 @@ require("lazy").setup({
                 defaults = { initial_mode = "normal", mappings = { i = nav, n = nav } },
                 pickers = {
                     find_files = typing,
+                    oldfiles = typing,
                     live_grep = typing,
                     lsp_dynamic_workspace_symbols = typing,
                 },
@@ -176,13 +177,14 @@ require("lazy").setup({
                     map("]c", jump("next", "]c"), "Next change")
                     map("[c", jump("prev", "[c"), "Previous change")
                     map("<leader>p", gs.preview_hunk_inline, "Show change inline")
-                    map("<leader>r", gs.reset_hunk, "Revert change")
+                    map("<leader>R", gs.reset_hunk, "Revert change")
                 end,
             }
         end,
     },
     {
         "zbirenbaum/copilot.lua",
+        enabled = false, -- off for now; delete this line to turn it back on
         cmd = "Copilot",
         event = "InsertEnter",
         opts = {

@@ -3,6 +3,9 @@ vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.colorcolumn = "120"
 
+-- keep 8 lines of context around the cursor, so jumps never land on the window edge
+vim.opt.scrolloff = 8
+
 -- exact hex colors; the terminal's 256-color palette isn't reliable (see colors.lua)
 vim.opt.termguicolors = true
 
