@@ -1,4 +1,5 @@
 lua require("options")
+lua require("colors")
 lua require("plugins")
 lua require("lsp")
 lua require("keys")

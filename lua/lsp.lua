@@ -3,12 +3,32 @@ vim.lsp.config("*", {
     capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
-vim.lsp.enable("gopls")
+-- "standard" keeps real type errors, drops basedpyright's untyped-code noise
+vim.lsp.config("basedpyright", {
+    settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } },
+})
+
+-- clippy instead of plain `cargo check`: same errors plus lints
+vim.lsp.config("rust_analyzer", {
+    settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
+})
+
+vim.lsp.enable({ "gopls", "basedpyright", "rust_analyzer", "vtsls", "svelte" })
 
 -- gd → LSP definition in buffers with a language server attached
+-- list results go to Telescope (fuzzy + preview) instead of quickfix
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
-        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Go to definition" })
+        local builtin = require("telescope.builtin")
+        local function map(lhs, rhs, desc)
+            vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
+        end
+
+        map("gd", vim.lsp.buf.definition, "Go to definition")
+        map("grr", builtin.lsp_references, "References")
+        map("gri", builtin.lsp_implementations, "Implementations")
+        map("gO", builtin.lsp_document_symbols, "Document symbols")
+        map("<leader>s", builtin.lsp_dynamic_workspace_symbols, "Workspace symbols")
     end,
 })
 
@@ -26,6 +46,14 @@ vim.api.nvim_create_autocmd("BufWritePre", {
                 end
             end
         end
+        vim.lsp.buf.format({ timeout_ms = 1000 })
+    end,
+})
+
+-- rustfmt on save, via rust-analyzer
+vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = "*.rs",
+    callback = function()
         vim.lsp.buf.format({ timeout_ms = 1000 })
     end,
 })

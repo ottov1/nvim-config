@@ -8,3 +8,23 @@ vim.keymap.set('n', '<leader>w', function()
 end, { desc = 'Toggle line wrap' })
 
 vim.keymap.set('n', '<leader>c', '<cmd>nohlsearch<CR>', { desc = 'Clear search highlight' })
+
+vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeToggle<CR>', { desc = 'Toggle file explorer' })
+
+-- same key opens and closes a diffview tab
+local function diffview_toggle(cmd)
+    return function()
+        if require('diffview.lib').get_current_view() then
+            vim.cmd('DiffviewClose')
+            return
+        end
+
+        vim.cmd(cmd)
+    end
+end
+
+vim.keymap.set('n', '<leader>d', diffview_toggle('DiffviewOpen'), { desc = 'Review uncommitted changes' })
+vim.keymap.set('n', '<leader>h', diffview_toggle('DiffviewFileHistory'), { desc = 'Commit history' })
+
+vim.keymap.set('n', '<Tab>', '<C-w>w', { desc = 'Next window' })
+vim.keymap.set('n', '<S-Tab>', '<C-w>W', { desc = 'Previous window' })
